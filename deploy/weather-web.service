@@ -1,0 +1,15 @@
+[Unit]
+Description=Weather Notifier Web Settings Server
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/project/weather-notifier
+ExecStart=/usr/bin/python3 /root/project/weather-notifier/main.py serve
+Restart=always
+RestartSec=5
+StandardOutput=append:/root/project/weather-notifier/data/web.log
+StandardError=append:/root/project/weather-notifier/data/web.log
+
+[Install]
+WantedBy=multi-user.target

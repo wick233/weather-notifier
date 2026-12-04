@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>天气提醒设置 · weather.131133.xyz</title>
+  <style>
+    :root {
+      --bg-light: #f4f7fb;
+      --surface-light: #ffffff;
+      --surface-muted-light: #eef3f9;
+      --text-light: #18202c;
+      --text-muted-light: #526071;
+      --border-light: #767676;
+      --border-soft-light: #d5dde7;
+      --brand-light: #0b57d0;
+      --brand-hover-light: #0842a0;
+      --brand-text-light: #ffffff;
+      --danger-light: #c5221f;
+      --danger-bg-light: #fce8e6;
+      --success-light: #137333;
+      --success-bg-light: #e6f4ea;
+      --focus-light: #0b57d0;
+
+      --bg-dark: #0f141c;
+      --surface-dark: #18202b;
+      --surface-muted-dark: #202a38;
+      --text-dark: #eef2f7;
+      --text-muted-dark: #a6b3c4;
+      --border-dark: #8b98a8;
+      --border-soft-dark: #2f3b4d;
+      --brand-dark: #7cb3ff;
+      --brand-hover-dark: #9ec8ff;
+      --brand-text-dark: #081526;
+      --danger-dark: #ff8a80;
+      --danger-bg-dark: #3b1918;
+      --success-dark: #6dd58c;
+      --success-bg-dark: #132d1c;
+      --focus-dark: #7cb3ff;
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-muted: var(--surface-muted-light);
+      --text: var(--text-light);
+      --text-muted: var(--text-muted-light);
+      --border: var(--border-light);
+      --border-soft: var(--border-soft-light);
+      --brand: var(--brand-light);
+      --brand-hover: var(--brand-hover-light);
+      --brand-text: var(--brand-text-light);
+      --danger: var(--danger-light);
+      --danger-bg: var(--danger-bg-light);
+      --success: var(--success-light);
+      --success-bg: var(--success-bg-light);
+      --focus: var(--focus-light);
+
+      color-scheme: light dark;
+      accent-color: var(--brand);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-muted: var(--surface-muted-dark);
+        --text: var(--text-dark);
+        --text-muted: var(--text-muted-dark);
+        --border: var(--border-dark);
+        --border-soft: var(--border-soft-dark);
+        --brand: var(--brand-dark);
+        --brand-hover: var(--brand-hover-dark);
+        --brand-text: var(--brand-text-dark);
+        --danger: var(--danger-dark);
+        --danger-bg: var(--danger-bg-dark);
+        --success: var(--success-dark);
+        --success-bg: var(--success-bg-dark);
+        --focus: var(--focus-dark);
+      }
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+        --text: light-dark(var(--text-light), var(--text-dark));
+        --text-muted: light-dark(var(--text-muted-light), var(--text-muted-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --border-soft: light-dark(var(--border-soft-light), var(--border-soft-dark));
+        --brand: light-dark(var(--brand-light), var(--brand-dark));
+        --brand-hover: light-dark(var(--brand-hover-light), var(--brand-hover-dark));
+        --brand-text: light-dark(var(--brand-text-light), var(--brand-text-dark));
+        --danger: light-dark(var(--danger-light), var(--danger-dark));
+        --danger-bg: light-dark(var(--danger-bg-light), var(--danger-bg-dark));
+        --success: light-dark(var(--success-light), var(--success-dark));
+        --success-bg: light-dark(var(--success-bg-light), var(--success-bg-dark));
+        --focus: light-dark(var(--focus-light), var(--focus-dark));
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.55;
+      accent-color: var(--brand);
+    }
+
+    .container {
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+    }
+
+    header {
+      margin-block-end: 1.25rem;
+    }
+
+    h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.5rem;
+      line-height: 1.25;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.9375rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 1.25rem;
+      margin-block-end: 1rem;
+    }
+
+    fieldset {
+      border: 0;
+      margin: 0;
+      padding: 0;
+    }
+
+    legend {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      margin-block-end: 0.75rem;
+      padding: 0;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.375rem;
+      margin-block-end: 1.125rem;
+    }
+
+    .field:last-child {
+      margin-block-end: 0;
+    }
+
+    label.field-label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-block;
+      padding: 4px 0;
+    }
+
+    .hint {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin: 0;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="password"],
+    input[type="search"] {
+      width: 100%;
+      font: inherit;
+      font-size: max(1rem, 1em);
+      min-height: 48px;
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    input:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    input:is(:user-invalid, .user-invalid-fallback) {
+      border-color: var(--danger);
+      background-color: var(--danger-bg);
+    }
+
+    input:is(:user-invalid, .user-invalid-fallback) + .error-msg,
+    .password-wrap:has(input:is(:user-invalid, .user-invalid-fallback)) + .error-msg {
+      display: block;
+    }
+
+    input:user-valid {
+      border-color: var(--success);
+    }
+
+    .error-msg {
+      display: none;
+      color: var(--danger);
+      font-size: 0.875rem;
+      margin-top: 0.2rem;
+    }
+
+    .password-wrap {
+      display: flex;
+      gap: 0.5rem;
+      align-items: stretch;
+    }
+
+    .password-wrap input {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 0.625rem;
+      flex-wrap: wrap;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 0.5rem;
+      align-items: stretch;
+    }
+
+    .search-row input {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    button {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      font-weight: 600;
+      min-height: 48px;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--brand);
+      color: var(--brand-text);
+      flex: 1 1 180px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--brand-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-muted);
+      color: var(--text);
+      border-color: var(--border-soft);
+      flex: 1 1 140px;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--brand);
+      border-color: var(--brand);
+      width: 100%;
+    }
+
+    .btn-toggle-pwd {
+      flex: 0 0 auto;
+      background-color: var(--surface-muted);
+      color: var(--text);
+      border-color: var(--border-soft);
+      padding: 0 0.85rem;
+      font-size: 0.9rem;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-block-end: 1rem;
+    }
+
+    .auth-tab {
+      background: var(--surface-muted);
+      color: var(--text);
+      border-color: var(--border-soft);
+    }
+
+    .auth-tab[aria-pressed="true"] {
+      background: var(--brand);
+      color: var(--brand-text);
+      border-color: var(--brand);
+    }
+
+    .account-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .account-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .location-summary {
+      background: var(--surface-muted);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      margin-block: 0.75rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .location-summary strong {
+      font-size: 1rem;
+    }
+
+    .location-coords {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .city-results {
+      list-style: none;
+      margin: 0.5rem 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .city-results button {
+      width: 100%;
+      justify-content: space-between;
+      background: var(--surface-muted);
+      color: var(--text);
+      border: 1px solid var(--border-soft);
+      font-weight: 500;
+      text-align: left;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-height: 48px;
+      padding: 0.25rem 0;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 1.25rem;
+      height: 1.25rem;
+      flex: 0 0 auto;
+      margin: 0;
+    }
+
+    .checkbox-row label {
+      cursor: pointer;
+      padding: 10px 0;
+      margin: -10px 0;
+      flex: 1 1 auto;
+    }
+
+    .sub-legend {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-block: 0.75rem 0.45rem;
+    }
+
+    .radio-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 0.5rem;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 48px;
+      padding: 0 0.75rem;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-soft);
+      background: var(--surface-muted);
+    }
+
+    .radio-option:has(input[type="radio"]:checked) {
+      border-color: var(--brand);
+    }
+
+    .radio-option input[type="radio"] {
+      width: 1.15rem;
+      height: 1.15rem;
+      flex: 0 0 auto;
+      margin: 0;
+    }
+
+    .radio-option label {
+      cursor: pointer;
+      flex: 1 1 auto;
+      padding: 10px 0;
+      margin: -10px 0;
+      font-weight: 500;
+    }
+
+    @supports not (accent-color: #0b57d0) {
+      .checkbox-row {
+        position: relative;
+      }
+      .checkbox-row input[type="checkbox"] {
+        position: absolute;
+        clip-path: inset(50%);
+        overflow: hidden;
+        width: 1px;
+        height: 1px;
+      }
+      .checkbox-row label {
+        padding-inline-start: 2rem;
+        position: relative;
+      }
+      .checkbox-row label::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 1.25rem;
+        height: 1.25rem;
+        border: 2px solid var(--border);
+        border-radius: 4px;
+        background: var(--surface);
+      }
+      .checkbox-row input[type="checkbox"]:focus-visible + label::before {
+        outline: 3px solid var(--focus);
+        outline-offset: 2px;
+      }
+      .checkbox-row input[type="checkbox"]:checked + label::before {
+        background: var(--brand);
+        border-color: var(--brand);
+      }
+      .checkbox-row input[type="checkbox"]:checked + label::after {
+        content: "✓";
+        position: absolute;
+        inset-inline-start: 0.25rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--brand-text);
+        font-weight: 700;
+      }
+      .radio-option input[type="radio"] {
+        position: absolute;
+        clip-path: inset(50%);
+        overflow: hidden;
+        width: 1px;
+        height: 1px;
+      }
+      .radio-option {
+        position: relative;
+      }
+      .radio-option label {
+        padding-inline-start: 1.75rem;
+        position: relative;
+      }
+      .radio-option label::before {
+        content: "";
+        position: absolute;
+        inset-inline-start: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 1.15rem;
+        height: 1.15rem;
+        border: 2px solid var(--border);
+        border-radius: 50%;
+        background: var(--surface);
+      }
+      .radio-option input[type="radio"]:focus-visible + label::before {
+        outline: 3px solid var(--focus);
+        outline-offset: 2px;
+      }
+      .radio-option input[type="radio"]:checked + label::before {
+        border-color: var(--brand);
+        background: radial-gradient(circle, var(--brand) 0 45%, transparent 50%);
+      }
+    }
+
+    .status-banner {
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      margin-block-end: 1rem;
+      font-size: 0.9375rem;
+      border: 1px solid transparent;
+    }
+
+    .status-banner[hidden] {
+      display: none;
+    }
+
+    .status-ok {
+      background: var(--success-bg);
+      color: var(--success);
+      border-color: var(--success);
+    }
+
+    .status-err {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .status-info {
+      background: var(--surface-muted);
+      color: var(--text);
+      border-color: var(--border-soft);
+    }
+
+    details {
+      font-size: 0.9rem;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      padding: 0.4rem 0;
+    }
+
+    pre {
+      overflow-x: auto;
+      background: var(--surface-muted);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 0.75rem;
+      font-size: 0.8125rem;
+      line-height: 1.45;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    @media (pointer: coarse) {
+      input[type="text"],
+      input[type="url"],
+      input[type="password"],
+      input[type="search"],
+      button {
+        min-height: 52px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>🌤 天气提醒设置</h1>
+      <p class="subtitle">登录后自动记住定位、Bark 推送和监控频率，换设备打开也不用重填。</p>
+    </header>
+
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+    <section id="auth-shell" class="card" hidden>
+      <div class="auth-tabs" role="group" aria-label="登录或注册">
+        <button type="button" id="tab-login" class="auth-tab" aria-pressed="true">登录账号</button>
+        <button type="button" id="tab-register" class="auth-tab" aria-pressed="false">注册新账号</button>
+      </div>
+
+      <form id="login-form" aria-labelledby="login-heading" novalidate>
+        <h2 id="login-heading" class="visually-hidden">登录已有账号</h2>
+        <div class="field">
+          <label class="field-label" for="login-username">用户名 <span aria-hidden="true">*</span></label>
+          <input
+            type="text"
+            id="login-username"
+            name="username"
+            required
+            minlength="2"
+            maxlength="32"
+            autocomplete="username"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="next"
+            data-error="login-username-error"
+          >
+          <div id="login-username-error" class="error-msg">
+            <span role="img" aria-label="Error">❌</span> 请输入用户名（至少 2 个字符）。
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="login-password">密码 <span aria-hidden="true">*</span></label>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="login-password"
+              name="password"
+              required
+              minlength="6"
+              autocomplete="current-password"
+              enterkeyhint="done"
+              data-error="login-password-error"
+            >
+            <button
+              type="button"
+              class="btn-toggle-pwd"
+              data-toggle-for="login-password"
+              aria-pressed="false"
+              aria-label="显示密码"
+            >显示</button>
+          </div>
+          <div id="login-password-error" class="error-msg">
+            <span role="img" aria-label="Error">❌</span> 请输入至少 6 位密码。
+          </div>
+        </div>
+
+        <button type="submit" id="login-submit-btn" class="btn-primary" style="width: 100%;">登录</button>
+      </form>
+
+      <form id="register-form" aria-labelledby="register-heading" hidden novalidate>
+        <h2 id="register-heading" class="visually-hidden">注册新账号</h2>
+        <div class="field">
+          <label class="field-label" for="register-username">用户名 <span aria-hidden="true">*</span></label>
+          <span id="reg-user-hint" class="hint">2~32 个字符，不支持空格，支持中英文和数字。</span>
+          <input
+            type="text"
+            id="register-username"
+            name="username"
+            required
+            minlength="2"
+            maxlength="32"
+            pattern="\S{2,32}"
+            autocomplete="username"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="next"
+            aria-describedby="reg-user-hint"
+            data-error="register-username-error"
+          >
+          <div id="register-username-error" class="error-msg">
+            <span role="img" aria-label="Error">❌</span> 用户名需为 2~32 位非空格字符。
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="register-password">设置密码 <span aria-hidden="true">*</span></label>
+          <span id="reg-pwd-hint" class="hint">至少 6 位，支持浏览器或 iCloud 钥匙串自动生成并保存密码。</span>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="register-password"
+              name="password"
+              required
+              minlength="6"
+              autocomplete="new-password"
+              enterkeyhint="next"
+              aria-describedby="reg-pwd-hint"
+              data-error="register-password-error"
+            >
+            <button
+              type="button"
+              class="btn-toggle-pwd"
+              data-toggle-for="register-password"
+              aria-pressed="false"
+              aria-label="显示密码"
+            >显示</button>
+          </div>
+          <div id="register-password-error" class="error-msg">
+            <span role="img" aria-label="Error">❌</span> 密码长度至少需要 6 位。
+          </div>
+        </div>
+
+        <div class="field" id="invite-field" hidden>
+          <label class="field-label" for="register-invite">邀请口令 <span aria-hidden="true">*</span></label>
+          <span id="invite-hint" class="hint">仅首次注册需要验证 .env 中的 WEB_ACCESS_CODE，之后登录无需填写。</span>
+          <input
+            type="password"
+            id="register-invite"
+            name="invite_code"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            enterkeyhint="done"
+            aria-describedby="invite-hint"
+            data-error="register-invite-error"
+          >
+          <div id="register-invite-error" class="error-msg">
+            <span role="img" aria-label="Error">❌</span> 请输入邀请口令。
+          </div>
+        </div>
+
+        <button type="submit" id="register-submit-btn" class="btn-primary" style="width: 100%;">注册并登录</button>
+      </form>
+    </section>
+
+    <div id="app-shell" hidden>
+      <section class="card">
+        <div class="account-bar">
+          <div class="account-meta">
+            <span class="hint">当前登录账号</span>
+            <strong id="account-username">-</strong>
+          </div>
+          <button type="button" id="logout-btn" class="btn-secondary" style="flex: 0 0 auto;">退出登录</button>
+        </div>
+      </section>
+
+      <form id="settings-form" aria-labelledby="form-heading" novalidate>
+        <h2 id="form-heading" class="visually-hidden">天气推送订阅表单</h2>
+
+        <section class="card">
+          <fieldset>
+            <legend>1. 设置监控位置</legend>
+
+            <div class="field">
+              <button type="button" id="geo-btn" class="btn-outline">
+                📍 获取当前定位（GPS / 浏览器定位）
+              </button>
+              <p class="hint">需通过 HTTPS 访问并允许定位权限；若定位失败，可在下方手动搜索城市。</p>
+            </div>
+
+            <search class="field">
+              <label class="field-label" for="city-query">或手动搜索城市/区县</label>
+              <div class="search-row">
+                <input
+                  type="search"
+                  id="city-query"
+                  name="city_query"
+                  placeholder="例如：海淀,北京 或 杭州"
+                  autocorrect="off"
+                  autocapitalize="none"
+                  spellcheck="false"
+                  enterkeyhint="search"
+                >
+                <button type="button" id="search-btn" class="btn-secondary" style="flex: 0 0 auto;">
+                  搜索
+                </button>
+              </div>
+              <ul id="city-results" class="city-results" aria-label="城市搜索结果"></ul>
+            </search>
+
+            <div class="location-summary" aria-live="polite">
+              <span class="hint">当前选定位置</span>
+              <strong id="selected-location-name">尚未选择位置</strong>
+              <span id="selected-location-coords" class="location-coords">请点击上方“获取当前定位”或搜索城市</span>
+            </div>
+
+            <input type="hidden" id="loc-id" name="location_id">
+            <input type="hidden" id="loc-name" name="location_name">
+            <input type="hidden" id="loc-lat" name="lat">
+            <input type="hidden" id="loc-lon" name="lon">
+          </fieldset>
+        </section>
+
+        <section class="card">
+          <fieldset>
+            <legend>2. 填写 Bark 推送信息</legend>
+
+            <div class="field">
+              <label class="field-label" for="bark-url">Bark 推送地址或 Key <span aria-hidden="true">*</span></label>
+              <span id="bark-hint" class="hint">在 iPhone 的 Bark App 中复制 URL（如 https://api.day.app/你的Key）或只填 Key。</span>
+              <input
+                type="text"
+                id="bark-url"
+                name="bark_url"
+                required
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="next"
+                placeholder="https://api.day.app/xxxxxxxxxxxx"
+                aria-describedby="bark-hint"
+                data-error="bark-error"
+              >
+              <div id="bark-error" class="error-msg">
+                <span role="img" aria-label="Error">❌</span> 请填写有效的 Bark Key 或以 https:// 开头的 Bark 推送地址。
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="device-label">设备备注名称</label>
+              <input
+                type="text"
+                id="device-label"
+                name="label"
+                maxlength="40"
+                value="我的 iPhone"
+                enterkeyhint="next"
+              >
+            </div>
+          </fieldset>
+        </section>
+
+        <section class="card">
+          <fieldset>
+            <legend>3. 推送规则</legend>
+
+            <div class="checkbox-row">
+              <input type="checkbox" id="enable-daily" name="enable_daily" checked>
+              <label for="enable-daily">每天早上 06:00 推送未来三天天气预报</label>
+            </div>
+
+            <div class="checkbox-row">
+              <input type="checkbox" id="enable-watch" name="enable_watch" checked>
+              <label for="enable-watch">全天监控雨、雪、雨夹雪、冰雹等突变并通知</label>
+            </div>
+
+            <fieldset class="field" style="margin-top: 0.25rem;">
+              <legend class="sub-legend">突发天气监控频率</legend>
+              <div class="radio-grid">
+                <div class="radio-option">
+                  <input type="radio" id="interval-5" name="watch_interval_minutes" value="5" checked>
+                  <label for="interval-5">5 分钟</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="interval-10" name="watch_interval_minutes" value="10">
+                  <label for="interval-10">10 分钟</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="interval-15" name="watch_interval_minutes" value="15">
+                  <label for="interval-15">15 分钟</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="interval-30" name="watch_interval_minutes" value="30">
+                  <label for="interval-30">30 分钟</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="interval-60" name="watch_interval_minutes" value="60">
+                  <label for="interval-60">60 分钟</label>
+                </div>
+              </div>
+              <p id="quota-estimate" class="hint" aria-live="polite"></p>
+            </fieldset>
+
+            <div class="field" style="margin-top: 0.75rem;">
+              <label class="field-label" for="quiet-hours">夜间免打扰时段（可选）</label>
+              <span id="quiet-hint" class="hint">格式 HH:MM-HH:MM，留空表示全天提醒；冰雹/暴雪等高危预警不受免打扰限制。</span>
+              <input
+                type="text"
+                id="quiet-hours"
+                name="quiet_hours"
+                value="23:30-05:50"
+                pattern="^(\d{2}:\d{2}-\d{2}:\d{2})?$"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="done"
+                aria-describedby="quiet-hint"
+                data-error="quiet-error"
+              >
+              <div id="quiet-error" class="error-msg">
+                <span role="img" aria-label="Error">❌</span> 请填写如 23:30-05:50 的时间段，或直接清空。
+              </div>
+            </div>
+          </fieldset>
+        </section>
+
+        <div class="row-actions">
+          <button type="button" id="test-btn" class="btn-secondary">发送测试推送</button>
+          <button type="submit" id="save-btn" class="btn-primary">保存设置</button>
+        </div>
+      </form>
+
+      <section class="card" style="margin-top: 1rem;">
+        <details>
+          <summary>📱 进阶：出差时用 iPhone「快捷指令」自动更新定位</summary>
+          <p class="hint" style="margin-top: 0.5rem;">
+            已为你生成个人专属定位更新接口（无需填写密码或 Bark 地址，先在上方保存一次配置后即可使用）：
+          </p>
+          <pre id="shortcut-snippet"></pre>
+          <button type="button" id="rotate-token-btn" class="btn-secondary" style="width: 100%; margin-top: 0.5rem;">
+            重置个人更新 Token
+          </button>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const statusBanner = document.getElementById('status-banner');
+      const authShell = document.getElementById('auth-shell');
+      const appShell = document.getElementById('app-shell');
+      const tabLogin = document.getElementById('tab-login');
+      const tabRegister = document.getElementById('tab-register');
+      const loginForm = document.getElementById('login-form');
+      const registerForm = document.getElementById('register-form');
+      const inviteField = document.getElementById('invite-field');
+      const registerInviteInput = document.getElementById('register-invite');
+      const loginSubmitBtn = document.getElementById('login-submit-btn');
+      const registerSubmitBtn = document.getElementById('register-submit-btn');
+      const accountUsernameEl = document.getElementById('account-username');
+      const logoutBtn = document.getElementById('logout-btn');
+      const rotateTokenBtn = document.getElementById('rotate-token-btn');
+
+      const form = document.getElementById('settings-form');
+      const geoBtn = document.getElementById('geo-btn');
+      const cityQueryInput = document.getElementById('city-query');
+      const searchBtn = document.getElementById('search-btn');
+      const cityResults = document.getElementById('city-results');
+      const barkInput = document.getElementById('bark-url');
+      const labelInput = document.getElementById('device-label');
+      const enableDailyInput = document.getElementById('enable-daily');
+      const enableWatchInput = document.getElementById('enable-watch');
+      const intervalInputs = Array.from(document.querySelectorAll('input[name="watch_interval_minutes"]'));
+      const quotaEstimateEl = document.getElementById('quota-estimate');
+      const quietInput = document.getElementById('quiet-hours');
+      const testBtn = document.getElementById('test-btn');
+      const saveBtn = document.getElementById('save-btn');
+      const locIdInput = document.getElementById('loc-id');
+      const locNameInput = document.getElementById('loc-name');
+      const locLatInput = document.getElementById('loc-lat');
+      const locLonInput = document.getElementById('loc-lon');
+      const selectedNameEl = document.getElementById('selected-location-name');
+      const selectedCoordsEl = document.getElementById('selected-location-coords');
+      const shortcutSnippetEl = document.getElementById('shortcut-snippet');
+
+      let currentUser = null;
+      let requiresInviteCode = false;
+
+      // Accessible live-region error announcer & :user-invalid fallback across all forms
+      const announcer = document.createElement('div');
+      announcer.setAttribute('aria-live', 'polite');
+      announcer.classList.add('visually-hidden');
+      document.body.append(announcer);
+      let announceTimer;
+      let announcedField;
+      const dirtyState = new WeakMap();
+      const flagged = new WeakSet();
+      const announced = new WeakSet();
+      const supportsUserInvalid = CSS.supports('selector(:user-invalid)');
+
+      const linkError = (el, shown) => {
+        const errorId = el.dataset.error;
+        if (!errorId) return;
+        const ids = (el.getAttribute('aria-describedby') || '')
+          .split(/\s+/)
+          .filter((id) => id && id !== errorId);
+        if (shown) ids.push(errorId);
+        if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+        else el.removeAttribute('aria-describedby');
+      };
+
+      const spokenText = (node) => {
+        const copy = node.cloneNode(true);
+        copy.querySelectorAll('[aria-hidden="true"]').forEach((n) => n.remove());
+        copy.querySelectorAll('[role="img"][aria-label]').forEach((n) => {
+          n.replaceWith(`${n.getAttribute('aria-label')}: `);
+        });
+        return copy.textContent.replace(/\s+/g, ' ').trim();
+      };
+
+      const announceError = (el) => {
+        const error = document.getElementById(el.dataset.error);
+        if (!error) return;
+        const label = el.labels?.[0] ? `${spokenText(el.labels[0])}: ` : '';
+        clearTimeout(announceTimer);
+        announcer.textContent = '';
+        announcedField = el;
+        announceTimer = setTimeout(() => {
+          announcer.textContent = label + spokenText(error);
+        }, 450);
+      };
+
+      const syncFieldValidation = (el, announce = false, forceFallback = false) => {
+        if (!el.matches?.('input')) return;
+        let isInvalid = false;
+        if (supportsUserInvalid) {
+          isInvalid = el.matches(':user-invalid');
+        } else {
+          const st = dirtyState.get(el);
+          if (forceFallback || (st && st.hasInteracted && st.hasBlurred)) {
+            isInvalid = !el.validity.valid;
+            el.classList.toggle('user-invalid-fallback', isInvalid);
+          }
+        }
+        if (isInvalid) {
+          if (announce && !announced.has(el)) {
+            announceError(el);
+            announced.add(el);
+          }
+          el.setAttribute('aria-invalid', 'true');
+          linkError(el, true);
+          flagged.add(el);
+        } else if (flagged.has(el) || el.getAttribute('aria-invalid') !== 'true') {
+          el.setAttribute('aria-invalid', 'false');
+          linkError(el, false);
+          flagged.delete(el);
+          announced.delete(el);
+          if (announcedField === el) {
+            clearTimeout(announceTimer);
+            announcer.textContent = '';
+          }
+        }
+      };
+
+      function attachValidation(targetForm) {
+        targetForm.querySelectorAll('input').forEach((el) => syncFieldValidation(el));
+        targetForm.addEventListener('blur', (e) => {
+          const st = dirtyState.get(e.target) || { hasInteracted: false, hasBlurred: false };
+          st.hasBlurred = true;
+          dirtyState.set(e.target, st);
+          syncFieldValidation(e.target, true);
+        }, true);
+        targetForm.addEventListener('input', (e) => {
+          const st = dirtyState.get(e.target) || { hasInteracted: false, hasBlurred: false };
+          st.hasInteracted = true;
+          dirtyState.set(e.target, st);
+          syncFieldValidation(e.target, false);
+        });
+        targetForm.addEventListener('invalid', (e) => {
+          dirtyState.set(e.target, { hasInteracted: true, hasBlurred: true });
+          announced.add(e.target);
+          syncFieldValidation(e.target, false, true);
+        }, true);
+      }
+
+      [loginForm, registerForm, form].forEach(attachValidation);
+
+      document.querySelectorAll('[data-toggle-for]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.toggleFor);
+          if (!target) return;
+          const show = target.type === 'password';
+          target.type = show ? 'text' : 'password';
+          btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+          btn.setAttribute('aria-label', show ? '隐藏密码' : '显示密码');
+          btn.textContent = show ? '隐藏' : '显示';
+        });
+      });
+
+      function showStatus(kind, msg) {
+        statusBanner.className = `status-banner status-${kind}`;
+        statusBanner.textContent = msg;
+        statusBanner.hidden = false;
+      }
+
+      function clearStatus() {
+        statusBanner.hidden = true;
+        statusBanner.textContent = '';
+      }
+
+      function switchAuthTab(mode) {
+        const isLogin = mode === 'login';
+        tabLogin.setAttribute('aria-pressed', isLogin ? 'true' : 'false');
+        tabRegister.setAttribute('aria-pressed', isLogin ? 'false' : 'true');
+        loginForm.hidden = !isLogin;
+        registerForm.hidden = isLogin;
+        clearStatus();
+      }
+
+      tabLogin.addEventListener('click', () => switchAuthTab('login'));
+      tabRegister.addEventListener('click', () => switchAuthTab('register'));
+
+      async function apiFetch(url, options = {}) {
+        const resp = await fetch(url, {
+          credentials: 'same-origin',
+          ...options,
+          headers: {
+            'Content-Type': 'application/json',
+            ...(options.headers || {}),
+          },
+        });
+        const data = await resp.json().catch(() => ({ ok: false, error: '服务响应格式异常' }));
+        if (!resp.ok || data.ok === false) {
+          throw new Error(data.error || `请求失败 (${resp.status})`);
+        }
+        return data;
+      }
+
+      function setSelectedLocation(loc) {
+        locIdInput.value = loc.location_id || '';
+        locNameInput.value = loc.display_name || loc.name || `${loc.lon},${loc.lat}`;
+        locLatInput.value = loc.lat || '';
+        locLonInput.value = loc.lon || '';
+        selectedNameEl.textContent = locNameInput.value;
+        selectedCoordsEl.textContent = `经度 ${loc.lon}，纬度 ${loc.lat}${loc.location_id ? ` · ID ${loc.location_id}` : ''}`;
+        cityResults.replaceChildren();
+        updateShortcutPreview();
+      }
+
+      function resetSettingsForm() {
+        form.reset();
+        locIdInput.value = '';
+        locNameInput.value = '';
+        locLatInput.value = '';
+        locLonInput.value = '';
+        selectedNameEl.textContent = '尚未选择位置';
+        selectedCoordsEl.textContent = '请点击上方“获取当前定位”或搜索城市';
+        cityResults.replaceChildren();
+        updateQuotaEstimate();
+      }
+
+      function getSelectedWatchInterval() {
+        const checked = intervalInputs.find((el) => el.checked);
+        return Number(checked ? checked.value : 5);
+      }
+
+      function updateQuotaEstimate() {
+        const interval = getSelectedWatchInterval();
+        const dailyMonthly = enableDailyInput.checked ? 60 : 0;
+        const watchMonthly = enableWatchInput.checked ? Math.round((1440 / interval) * 3 * 30) : 0;
+        const total = dailyMonthly + watchMonthly;
+        if (!enableWatchInput.checked) {
+          quotaEstimateEl.textContent = `已关闭突变监控；仅早报每月约消耗 ${dailyMonthly} 次和风天气请求（免费额度 50,000 次/月）。`;
+          return;
+        }
+        const pct = ((total / 50000) * 100).toFixed(1);
+        quotaEstimateEl.textContent = `单设备每月预计消耗约 ${total.toLocaleString()} 次请求（占免费额度 50,000 次的 ${pct}%）。`;
+      }
+
+      function applySubscriber(sub) {
+        if (!sub) {
+          resetSettingsForm();
+          return;
+        }
+        barkInput.value = sub.bark_url || '';
+        labelInput.value = sub.label || '我的 iPhone';
+        enableDailyInput.checked = sub.enable_daily !== false;
+        enableWatchInput.checked = sub.enable_watch !== false;
+        const savedInterval = String(sub.watch_interval_minutes || 5);
+        const matchRadio = intervalInputs.find((el) => el.value === savedInterval) || intervalInputs[0];
+        if (matchRadio) matchRadio.checked = true;
+        quietInput.value = sub.quiet_hours ?? '23:30-05:50';
+        if (sub.lat && sub.lon) {
+          setSelectedLocation({
+            location_id: sub.location_id || '',
+            display_name: sub.location_name || `${sub.lon},${sub.lat}`,
+            lat: sub.lat,
+            lon: sub.lon,
+          });
+        }
+        updateQuotaEstimate();
+        updateShortcutPreview();
+      }
+
+      function updateShortcutPreview() {
+        const origin = window.location.origin;
+        const token = currentUser?.api_token || '你的专属Token';
+        const payload = {
+          lat: Number(locLatInput.value) || 39.91755,
+          lon: Number(locLonInput.value) || 116.41876,
+        };
+        const lines = [
+          `POST ${origin}/api/location?token=${token}`,
+          'Content-Type: application/json',
+          '',
+          JSON.stringify(payload, null, 2),
+        ];
+        shortcutSnippetEl.textContent = lines.join('\n');
+      }
+
+      function enterLoggedInState(user, subscriber) {
+        currentUser = user;
+        accountUsernameEl.textContent = user.username;
+        authShell.hidden = true;
+        appShell.hidden = false;
+        applySubscriber(subscriber);
+        updateShortcutPreview();
+      }
+
+      function enterLoggedOutState() {
+        currentUser = null;
+        appShell.hidden = true;
+        authShell.hidden = false;
+        resetSettingsForm();
+      }
+
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!loginForm.checkValidity()) {
+          const firstInvalid = loginForm.querySelector(':invalid');
+          loginForm.reportValidity();
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+        loginSubmitBtn.disabled = true;
+        showStatus('info', '正在登录...');
+        try {
+          const data = await apiFetch('/api/auth/login', {
+            method: 'POST',
+            body: JSON.stringify({
+              username: loginForm.username.value.trim(),
+              password: loginForm.password.value,
+            }),
+          });
+          enterLoggedInState(data.user, data.subscriber);
+          showStatus('ok', data.subscriber ? `欢迎回来，${data.user.username}！已自动加载你的配置。` : `登录成功，${data.user.username}！请设置位置与 Bark 地址。`);
+        } catch (err) {
+          showStatus('err', err.message);
+        } finally {
+          loginSubmitBtn.disabled = false;
+        }
+      });
+
+      registerForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!registerForm.checkValidity()) {
+          const firstInvalid = registerForm.querySelector(':invalid');
+          registerForm.reportValidity();
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+        registerSubmitBtn.disabled = true;
+        showStatus('info', '正在创建账号...');
+        try {
+          const data = await apiFetch('/api/auth/register', {
+            method: 'POST',
+            body: JSON.stringify({
+              username: registerForm.username.value.trim(),
+              password: registerForm.password.value,
+              invite_code: registerInviteInput.value.trim(),
+            }),
+          });
+          enterLoggedInState(data.user, null);
+          showStatus('ok', `注册成功！欢迎你，${data.user.username}，现在可以获取定位并绑定 Bark。`);
+        } catch (err) {
+          showStatus('err', err.message);
+        } finally {
+          registerSubmitBtn.disabled = false;
+        }
+      });
+
+      logoutBtn.addEventListener('click', async () => {
+        logoutBtn.disabled = true;
+        try {
+          await apiFetch('/api/auth/logout', { method: 'POST', body: '{}' });
+          enterLoggedOutState();
+          showStatus('info', '已退出登录。');
+        } catch (err) {
+          showStatus('err', err.message);
+        } finally {
+          logoutBtn.disabled = false;
+        }
+      });
+
+      rotateTokenBtn.addEventListener('click', async () => {
+        rotateTokenBtn.disabled = true;
+        try {
+          const data = await apiFetch('/api/auth/rotate-token', { method: 'POST', body: '{}' });
+          currentUser = data.user;
+          updateShortcutPreview();
+          showStatus('ok', '已生成新的快捷指令 Token，请同步更新 iPhone 快捷指令里的 URL。');
+        } catch (err) {
+          showStatus('err', err.message);
+        } finally {
+          rotateTokenBtn.disabled = false;
+        }
+      });
+
+      enableDailyInput.addEventListener('change', updateQuotaEstimate);
+      enableWatchInput.addEventListener('change', updateQuotaEstimate);
+      intervalInputs.forEach((el) => el.addEventListener('change', updateQuotaEstimate));
+
+      geoBtn.addEventListener('click', () => {
+        if (!navigator.geolocation) {
+          showStatus('err', '当前浏览器不支持定位，请在下方手动搜索城市。');
+          return;
+        }
+        geoBtn.disabled = true;
+        showStatus('info', '正在请求手机/浏览器定位...');
+        navigator.geolocation.getCurrentPosition(
+          async (pos) => {
+            try {
+              const lat = pos.coords.latitude.toFixed(5);
+              const lon = pos.coords.longitude.toFixed(5);
+              const data = await apiFetch(`/api/geo?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}`);
+              const loc = data.locations?.[0] || { lat, lon, display_name: `${lon},${lat}` };
+              setSelectedLocation(loc);
+              showStatus('ok', `已定位到：${loc.display_name || `${lon},${lat}`}`);
+            } catch (err) {
+              showStatus('err', `反查城市名失败：${err.message}`);
+            } finally {
+              geoBtn.disabled = false;
+            }
+          },
+          (err) => {
+            geoBtn.disabled = false;
+            const reason =
+              err.code === 1
+                ? '定位权限被拒绝（请确认已允许位置权限且通过 HTTPS 打开页面）'
+                : err.code === 3
+                ? '定位超时，请重试或手动搜索城市'
+                : '无法获取定位，请手动搜索城市';
+            showStatus('err', reason);
+          },
+          { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 }
+        );
+      });
+
+      async function handleCitySearch() {
+        const q = cityQueryInput.value.trim();
+        if (!q) {
+          showStatus('err', '请输入城市或区县名称后再搜索。');
+          cityQueryInput.focus();
+          return;
+        }
+        searchBtn.disabled = true;
+        try {
+          const data = await apiFetch(`/api/geo?q=${encodeURIComponent(q)}`);
+          const list = data.locations || [];
+          cityResults.replaceChildren();
+          if (!list.length) {
+            showStatus('err', '未找到匹配的城市，请尝试更精确的名称（如“海淀,北京”）。');
+            return;
+          }
+          if (list.length === 1) {
+            setSelectedLocation(list[0]);
+            showStatus('ok', `已选定城市：${list[0].display_name}`);
+            return;
+          }
+          for (const loc of list) {
+            const li = document.createElement('li');
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            const titleSpan = document.createElement('span');
+            titleSpan.textContent = loc.display_name;
+            const coordSpan = document.createElement('span');
+            coordSpan.className = 'location-coords';
+            coordSpan.textContent = `${loc.lon}, ${loc.lat}`;
+            btn.append(titleSpan, coordSpan);
+            btn.addEventListener('click', () => {
+              setSelectedLocation(loc);
+              showStatus('ok', `已选定城市：${loc.display_name}`);
+            });
+            li.append(btn);
+            cityResults.append(li);
+          }
+          showStatus('info', '请在下方列表中点击选择你的城市。');
+        } catch (err) {
+          showStatus('err', `城市搜索失败：${err.message}`);
+        } finally {
+          searchBtn.disabled = false;
+        }
+      }
+
+      searchBtn.addEventListener('click', handleCitySearch);
+      cityQueryInput.addEventListener('keydown', (e) => {
+        if (e.isComposing) return;
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleCitySearch();
+        }
+      });
+
+      testBtn.addEventListener('click', async () => {
+        if (!barkInput.checkValidity()) {
+          barkInput.reportValidity();
+          return;
+        }
+        if (!locLatInput.value || !locLonInput.value) {
+          showStatus('err', '请先获取当前定位或搜索选定一个城市。');
+          geoBtn.focus();
+          return;
+        }
+        testBtn.disabled = true;
+        showStatus('info', '正在请求和风天气并发送测试推送...');
+        try {
+          const data = await apiFetch('/api/test', {
+            method: 'POST',
+            body: JSON.stringify({
+              bark_url: barkInput.value.trim(),
+              location_id: locIdInput.value,
+              location_name: locNameInput.value,
+              lat: locLatInput.value,
+              lon: locLonInput.value,
+            }),
+          });
+          showStatus('ok', `测试推送已发往 Bark（${data.location_name}），请查看手机通知！`);
+        } catch (err) {
+          showStatus('err', `测试推送失败：${err.message}`);
+        } finally {
+          testBtn.disabled = false;
+        }
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          const firstInvalid = form.querySelector(':invalid');
+          form.reportValidity();
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+        if (!locLatInput.value || !locLonInput.value) {
+          showStatus('err', '请先点击“获取当前定位”或手动搜索选定一个城市。');
+          geoBtn.focus();
+          return;
+        }
+
+        saveBtn.disabled = true;
+        showStatus('info', '正在保存设置...');
+        try {
+          const data = await apiFetch('/api/subscriber', {
+            method: 'POST',
+            body: JSON.stringify({
+              bark_url: barkInput.value.trim(),
+              label: labelInput.value.trim(),
+              location_id: locIdInput.value,
+              location_name: locNameInput.value,
+              lat: locLatInput.value,
+              lon: locLonInput.value,
+              enable_daily: enableDailyInput.checked,
+              enable_watch: enableWatchInput.checked,
+              watch_interval_minutes: getSelectedWatchInterval(),
+              quiet_hours: quietInput.value.trim(),
+            }),
+          });
+          applySubscriber(data.subscriber);
+          showStatus('ok', `保存成功！位置：${data.subscriber.location_name}，定时任务已自动生效。`);
+        } catch (err) {
+          showStatus('err', `保存失败：${err.message}`);
+        } finally {
+          saveBtn.disabled = false;
+        }
+      });
+
+      async function init() {
+        try {
+          const meta = await apiFetch('/api/meta');
+          requiresInviteCode = Boolean(meta.requires_invite_code);
+          if (requiresInviteCode) {
+            inviteField.hidden = false;
+            registerInviteInput.required = true;
+          }
+          if (meta.user) {
+            const subData = await apiFetch('/api/subscriber');
+            enterLoggedInState(meta.user, subData.subscriber);
+          } else {
+            enterLoggedOutState();
+          }
+        } catch (err) {
+          enterLoggedOutState();
+          showStatus('err', `初始化失败：${err.message}`);
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
